@@ -226,4 +226,4 @@ CHROME_PATH="<path to chrome>" MAX_STEPS=12 node browser-tests/public-bench.mjs
 
 ## License
 
-[MIT](LICENSE) © 2026 the Ghostclick team
+[MIT](LICENSE) © 2026 the Ghostclick Team
