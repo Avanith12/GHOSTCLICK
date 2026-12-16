@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <video src="docs/ghostclick-launch.mp4" width="100%" autoplay loop muted playsinline></video>
+  <img src="docs/ghostclick-launch.gif" alt="Ghostclick trailer" width="100%" />
 </p>
 
 <h1 align="center">Ghostclick</h1>
