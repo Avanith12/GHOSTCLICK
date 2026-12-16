@@ -1,0 +1,109 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/Sora-700.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(255, 45, 149, 0.16), transparent 42%),
+        #05080f;
+      --color-ink: #ffe8f4;
+      --color-accent-bright: #ff7ac8;
+      --font-display: "Sora", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    #outro-icon {
+      position: absolute;
+      left: 888px;
+      top: 250px;
+      width: 144px;
+      height: 144px;
+      background: url("assets/icon-128.png") center / cover no-repeat;
+    }
+    #outro-name-text {
+      position: absolute;
+      left: 160px;
+      top: 430px;
+      width: 1600px;
+      text-align: center;
+      color: var(--color-accent-bright);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 108px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+    #outro-line-text {
+      position: absolute;
+      left: 200px;
+      top: 580px;
+      width: 1520px;
+      text-align: center;
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 42px;
+      letter-spacing: -0.03em;
+    }
+    #outro-mono-text {
+      position: absolute;
+      left: 200px;
+      top: 670px;
+      width: 1520px;
+      text-align: center;
+      color: var(--color-accent-bright);
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="outro-lockup" class="clip" data-start="0.15" data-duration="3.75" data-track-index="0">
+      <div id="outro-icon"></div>
+      <h1 id="outro-name-text">GHOSTCLICK</h1>
+      <p id="outro-line-text">Asks before anything that matters.</p>
+      <p id="outro-mono-text">On your GPU. Nothing leaves.</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#outro-icon",
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" },
+      0.2,
+    );
+    // beat-locked: 17.47s
+    tl.fromTo(
+      "#outro-name-text",
+      { opacity: 0, scale: 1.12, filter: "blur(12px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power4.out" },
+      0.47,
+    );
+    tl.fromTo(
+      "#outro-line-text",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" },
+      1.05,
+    );
+    tl.fromTo(
+      "#outro-mono-text",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
+      1.55,
+    );
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

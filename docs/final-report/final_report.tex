@@ -1,0 +1,204 @@
+% CS 480 Special Topics , Final Report (Individual, Graduate)
+% Paste into Overleaf (or compile locally with pdflatex).
+% Target: ~4 pages of main content. Peer feedback does not count toward the page limit.
+%
+% BEFORE SUBMITTING:
+% 1. Fill in Peer feedback for every other team from Dec 4 and Dec 11.
+% 2. Edit advisor names/advice if you met advisors beyond Prof. Haehn.
+% 3. Export PDF and upload to Canvas.
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+
+\onehalfspacing
+
+\title{%
+  \includegraphics[width=2.2cm]{GhostClickIcon.png}\\[0.6em]
+  CS 480 Final Report: Ghostclick}
+\author{Avanith Kanamarlapudi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+%% ---------------------------------------------------------------------------
+\section{Your project: what you built and where it stands now}
+%% ---------------------------------------------------------------------------
+
+Ghostclick is a Chrome extension that automates repetitive browser work with a local-first design. A user records a task once in the page (clicks, typing, dropdowns). Ghostclick saves those steps as a workflow with variables, then replays them with new values, for example a new student name and ID, without calling an AI model on the happy path. When a control is missing or renamed, a repair ladder escalates in order of cost: structural and label matching, then a small on-device text model (WebLLM over WebGPU), then a vision model on a numbered screenshot, then the human. Page checks mark each run as pass or fail. Optional Ask, scraping, PDF tools, and a browsing agent also ship in the extension; for repeat work we treat record-and-replay with local repair as the reliable core. The product story we tell is simple on purpose: do it once, Ghostclick does it again, and the AI stays on the user's machine.
+
+I was team lead on a six-person team, Chelsea Nguyen, Ana Maria Fahlb\"{o}ck, Kurt Sooknanan, Kalysha MelendezHernandez, and Ila Lama, with Professor Daniel Haehn as our project advisor. Working with this group was one of the best parts of the semester. Everyone brought something different: engineering, design sense, product thinking, and the willingness to rehearse a five-minute talk until the story and the demo matched. We built on Manifest V3 with WXT, a React side panel, and TypeScript. The practice surface is a static Northwind Works demo plus a classic form that is perfect for showing record, replay, and repair. The repository is public at \url{https://github.com/Avanith12/GHOSTCLICK}. We presented Ghostclick at the AI Symposium and Agentic AI Hackathon events, submitted the hackathon deliverables (report, slides, poster), and shared voting and project links with our community. A Chrome Web Store release is planned so people can install in one click; until then the README walks through Node LTS, \texttt{npm run build}, and Load unpacked of \texttt{.output/chrome-mv3}.
+
+Where it stands now: the core workflow is implemented and demoable. Deterministic checks and scripted Chrome end-to-end scenarios pass; Ask, tabs, and repair on a redesigned Continue$\rightarrow$Next button were exercised in real Chrome. We are proud of how complete the ``show once, run again'' path feels. The broader Ask and browsing-agent features are exciting additions for exploration and demos; the dependable path we stand behind for repeat work remains workflows plus local self-repair. That is intentional product framing, \textbf{bounded agency}, and it is a strength we learned to celebrate rather than apologize for.
+
+%% ---------------------------------------------------------------------------
+\section{What you learned, especially from the AI advisor sessions.
+Which advisors and which advice changed your thinking?}
+%% ---------------------------------------------------------------------------
+
+Several people shaped how we built and how we talked about Ghostclick, and I am grateful for every session.
+
+Professor \textbf{Daniel Haehn} is our project advisor and guided us throughout Ghostclick, from early scope through demos and the final pitch. Early on it was tempting to optimize for a fully autonomous browser agent: describe a goal and let a model drive every click. His ongoing guidance, together with the course framing around agentic AI, pushed a better question: what is the \emph{simplest} system that still counts as agentic where it matters? That reframed Ghostclick around \textbf{bounded agency}. Recorded steps replay exactly; autonomy appears when a step fails, with a clear goal, page observation, tools ordered by cost, a check against page state, and escalation to the user when confidence is low. Privacy was treated as a product constraint, not a footnote: for sensitive portals, ``local AI'' only helps if page data does not go to a third-party vendor. We therefore kept WebLLM on-device for repair and Ask, with no API key on the core path. Having a project advisor who stayed with us for the whole arc, not only at the finish, made the technical and product choices feel coherent.
+
+The AI advisor sessions with \textbf{Daniel Sandoval}, \textbf{Amrita Datta}, and \textbf{Maria Vasilevsky} changed how we \emph{pitch} as much as anything we wrote in code. After we presented, their feedback focused on clearer storytelling, tighter advertising of the value proposition, and selling the demo in a way non-engineers remember, who the user is, what hurts, what Ghostclick does in one sentence, then show it. That pushed us toward a numbered story (for example Tony processing about two hundred repeated portal forms), a one-minute record-and-replay demo that matches the slides, and public-facing materials (poster, slides, README) that lead with the benefit instead of the full architecture. Learning to advertise with energy and honesty, exact replay first, local repair when the page changes, helped a lot in the symposium and hackathon settings. Those sessions felt like real industry coaching: kind, direct, and immediately useful.
+
+From regular classes, Professor \textbf{Baochun Li}'s approach to Git and his public profile made a lasting impression. Seeing disciplined commits, a clean project history, and treating the repository as something strangers should understand reinforced that Ghostclick needed a usable README, a public repo, and documentation that matches what we actually ship. That engineering hygiene sat alongside the advisors' pitch advice: good product work is both build quality and how clearly you communicate it. Taken together, the project advisor, the AI pitch advisors, and the classroom examples taught me that shipping is a full loop, build, explain, listen, improve, and that this course made that loop feel exciting.
+
+%% ---------------------------------------------------------------------------
+\section{How you improved: compare where you started with where you are now}
+%% ---------------------------------------------------------------------------
+
+At the start of the project I was excited about a broad vision: local AI that could help with almost anything in the browser. That ambition was useful, it gave us energy, but the first versions of our story were still catching up to a sharper product focus. We had pieces of recording, repair, and Ask; the next step was to turn those pieces into one confident narrative and one reliable demo path.
+
+Where I am now, and where the project stands, is much clearer and more confident. Technically we organized the codebase into features (workflows, agent, ask, tabs, data, local-ai), strengthened the repair ladder that prefers structure before models, built a graded demo site, and shipped install docs that a stranger can follow. Product-wise we learned to lead with deterministic replay and present the fuller agent as an exciting companion capability. Personally, as team lead I grew a lot: scoping a five-minute talk, coaching a numbered story (Tony and two hundred form submissions), aligning a one-minute demo with the slides, and preparing Q\&A lines that are both proud and precise (for example, Claude in Chrome is tied to a paid Claude account and cloud inference; Ghostclick needs no API key and runs the model on-device, so the contrast is trust and deployment, not a slogan).
+
+The biggest improvement for me was moving from ``build a cool agent'' to ``build a tool people could imagine trusting on sensitive portals.'' That came from Professor Haehn's guidance, the AI advisor pitch sessions, the hackathon structure, and the joy of watching teammates raise the bar together. I also improved as a collaborator: listening harder in advisor rooms, turning feedback into slide and README changes the same week, and treating documentation and Git history as part of the product. By the end of the term Ghostclick felt less like a class prototype and more like something we were proud to show publicly, and that pride came from the whole ecosystem of this course.
+
+%% ---------------------------------------------------------------------------
+\section{Your advice for next year's hackathon}
+%% ---------------------------------------------------------------------------
+
+I loved how the hackathon was structured this time, and I enjoyed it a lot. The course and the hackathon felt truly industry-based: real deadlines, real demos, many advisors giving practical feedback, and healthy competition that pushed every team to raise their bar. Presenting, iterating on the pitch, and seeing so many strong projects side by side, from LiveTracker and Roameo to HealthBot, Sync, and so many others, was energizing rather than stressful. It was inspiring to watch peers solve completely different problems with the same seriousness about users and human-in-the-loop design.
+
+The classes themselves were a highlight, clear, ambitious, and connected to how teams actually build and ship. Guest and advisor energy, the public showcase, and the expectation that we would both engineer and communicate made the semester feel like professional practice with a supportive academic home. I want to thank the whole team that organized this amazing class and hackathon; the care that went into the schedule, advisor sessions, and showcase made the experience special. I am already looking forward to the next hackathon, and I hope future students get the same mix of rigor, kindness, and healthy competition that we did.
+
+%% ---------------------------------------------------------------------------
+\section{Peer feedback}
+%% ---------------------------------------------------------------------------
+
+% Does NOT count toward the 4-page limit.
+% Feedback for other Fall 2026 AI Hackathon teams (from https://ai.umb.edu/events/).
+% Ghostclick omitted. Delete any team that did not present on Dec 4 / Dec 11 if needed.
+
+\paragraph{LiveTracker.}
+(a) Inspiring social-good focus and a respectful human-in-the-loop design with researcher-approved rules.
+(b) A natural next step is an even shorter clip of the confirmation step in action so the care for animals and researchers shines.
+
+\paragraph{JustInCase.}
+(a) Warm, practical support for people who live alone; the quiet backup-plan story is memorable and kind.
+(b) Expanding one everyday scenario (such as a ride after a procedure) would make the care even more vivid for the audience.
+
+\paragraph{Roameo.}
+(a) Elegant multi-agent planning with clear user approval before any booking, travel help that stays in the traveler's hands.
+(b) Highlighting a budget-aware replan in the demo would showcase how thoughtfully the agents work together.
+
+\paragraph{HistorAI.}
+(a) Beautiful interdisciplinary idea: connecting generations and publishing only with the storyteller's blessing.
+(b) A brief voice-to-article moment in the talk would celebrate that collaboration even more.
+
+\paragraph{HealthBot.}
+(a) Strong AI-for-social-good pitch: wearable data turned into clear answers and clinician-ready reports.
+(b) A simple ``what the companion explains vs.\ what it escalates'' callout would help clinical partners appreciate the design.
+
+\paragraph{Sync.}
+(a) Thoughtful wellness companion that keeps users in control of their own records, well deserved People's Choice energy.
+(b) A short privacy-at-a-glance note would further reinforce the trust you already center.
+
+\paragraph{BlastBridge.}
+(a) Meaningful work for veterans: reconstructing blast-exposure history to support future care.
+(b) Sharing one sample reconstructed timeline would help more people feel the impact immediately.
+
+\paragraph{ITDR.}
+(a) Excellent safety culture: incident reports with a human countersign at every step.
+(b) Showing a polished sample report would let the operational quality land even faster.
+
+\paragraph{Signum.}
+(a) Original civic vision, a neutral advisory channel fleets can share.
+(b) One tiny signed, expiring advisory example would make that vision easy to picture.
+
+\paragraph{AgentGate.}
+(a) Timely and important: a real-time firewall that keeps agent actions in policy.
+(b) A quick live ``policy check'' moment would make the protection feel exciting as well as serious.
+
+\paragraph{AgentGauge.}
+(a) CI/CD for agents, including hidden-instruction tests, is a gift to anyone building agentic systems.
+(b) A compact scorecard view would make the careful evaluation story even clearer.
+
+\paragraph{AgenticOps.}
+(a) Practical workplace help: triage with runbooks and a clear path to a human.
+(b) Celebrating one graceful escalation in the demo would highlight the judgment behind the automation.
+
+\paragraph{BuyTheRumor.}
+(a) Smart split between creative leads from language models and hard limits enforced in code.
+(b) Spotlighting one limit that kept a brief honest would underline that integrity.
+
+\paragraph{ClinicalTrialAI.}
+(a) Patient-centered design with source checks and coordinator approval, trust built into the loop.
+(b) A quick ``dense protocol $\rightarrow$ plain summary'' contrast would delight non-experts in the room.
+
+\paragraph{CircuitMax.}
+(a) Fun, visual learning loop from breadboard photo to simulation and explanation.
+(b) Pairing one debug insight with the photo would make the teaching magic pop.
+
+\paragraph{CivicRoute.}
+(a) Responsible civic AI: classify and route with staff approval on every recommendation.
+(b) Showing staff and AI collaborating on one report would showcase that partnership.
+
+\paragraph{CrucibleCast.}
+(a) Practical agentic data work: messy sources into structured, usable records.
+(b) One friendly before/after table would invite everyone into the win.
+
+\paragraph{EventPilot.}
+(a) Clear, helpful path from a rough event idea to venues, budget, and timeline.
+(b) Calling out a budget-aware choice in the demo would show how supportive the agents are.
+
+\paragraph{EyeCatcher.}
+(a) Engaging open-source coaching from match video, easy to watch and learn from.
+(b) Ending on one encouraging tip would leave players energized.
+
+\paragraph{Health Insurance Price Transparency Explorer.}
+(a) High-impact public-interest work making price-transparency files usable for shoppers.
+(b) One friendly side-by-side rate example would make the public benefit unmistakable.
+
+\paragraph{InvoiceReviewAI.}
+(a) Crisp value story: catching invoice issues against vendor and contract records.
+(b) Highlighting one clear catch would make the ROI feel immediate.
+
+\paragraph{Kepler.}
+(a) Strong construction insight: connecting plans and site work before problems grow.
+(b) A simple plan-vs-site visual would help everyone feel that early win.
+
+\paragraph{LearningPulse.}
+(a) Teacher-centered AI that surfaces misconceptions early and keeps instructors in charge.
+(b) Sharing one approved follow-up practice idea would show the classroom care in action.
+
+\paragraph{MoneyMindAI.}
+(a) Student-friendly budgeting with rules and explicit user approval, support without taking over.
+(b) Walking through one approved change would celebrate that user control.
+
+\paragraph{PR AI Fitness.}
+(a) Accessible strength coaching with planning and video form review as an affordable alternative to trainers.
+(b) A short positive form tip on a clip would make the coaching feel personal.
+
+\paragraph{Research2Market.}
+(a) Bridges discovery and entrepreneurship in a way researchers and founders both need.
+(b) A lightweight go/explore scorecard for one example would make the journey tangible.
+
+\paragraph{Saturn.}
+(a) Intellectually exciting reverse-engineering loop with hypotheses and a rebuilt implementation.
+(b) A small, charming mystery program in the demo would let everyone enjoy the aha moment.
+
+\paragraph{Sidekick.}
+(a) Ambitious, timely idea: help during the meeting itself while people stay in the conversation.
+(b) Highlighting a gentle confirm-before-send moment would showcase thoughtful assistance.
+
+\paragraph{StudyFlowAI.}
+(a) Student-realistic planning that can replan when life shifts, multi-agent help that feels kind.
+(b) A quick ``new deadline, new plan'' beat would show that flexibility beautifully.
+
+\paragraph{Virtuoso.}
+(a) Clever shopping companion that respects the shopper's own priorities, not generic rankings.
+(b) Comparing two products on the user's weights would make that personalization shine.
+
+\paragraph{ZINC.}
+(a) Compassionate focus on adults 40 to 70 with adaptive strength and cognitive support.
+(b) Showing a readiness-aware, gentle plan adjustment would celebrate the safety-first care.
+
+\end{document}

@@ -2,6 +2,10 @@
   <img src="docs/new/ghostclick_banner_click_fixed.gif" alt="Ghostclick: a ghost clicking a cursor" width="100%" />
 </p>
 
+<p align="center">
+  <video src="docs/ghostclick-launch.mp4" width="100%" autoplay loop muted playsinline></video>
+</p>
+
 <h1 align="center">Ghostclick</h1>
 
 <p align="center"><b>Tell your browser what you want done. A local AI does it, step by step, and asks before anything that matters.</b></p>

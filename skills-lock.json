@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "brag": {
+      "commit": "06379432a9243c951dfcc051153be18d2d261044",
+      "computedHash": "031ed3d7176bd3808b031595bd2d5b46072375b54a23a78c02e5cdc137191c90",
+      "skillPath": "skills/brag/SKILL.md",
+      "source": "latent-spaces/brag",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

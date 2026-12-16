@@ -1,0 +1,136 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"color-ground","type":"color","label":"Background","default":"#05080f"},{"id":"color-ink","type":"color","label":"Text","default":"#ffe8f4"},{"id":"color-accent","type":"color","label":"Accent","default":"#ff2d95"},{"id":"font-display","type":"string","label":"Display font","default":"Sora"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #05080f;
+        --color-ink: #ffe8f4;
+        --color-accent: #ff2d95;
+        --font-display: "Sora", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        color: var(--color-ink);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: var(--color-ground);
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="21"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="ask"
+        data-composition-id="ask"
+        data-composition-src="compositions/ask.html"
+        data-start="3.2"
+        data-duration="4.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="steps"
+        data-composition-id="steps"
+        data-composition-src="compositions/steps.html"
+        data-start="7.8"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="approve"
+        data-composition-id="approve"
+        data-composition-src="compositions/approve.html"
+        data-start="12.8"
+        data-duration="4.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="outro"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-start="17"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <audio
+        id="music"
+        class="clip"
+        src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"
+        data-start="0"
+        data-duration="21"
+        data-track-index="2"
+        data-volume="0.34"
+        data-fade-in="0.4"
+        data-fade-out="1.2"
+        data-timeline-role="music"
+      ></audio>
+
+      <audio id="sfx-ghost" class="clip" src="assets/sfx/impact/impactSoft_medium_001.ogg" data-start="0.55" data-duration="0.2" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="sfx-key-1" class="clip" src="assets/sfx/keyboard/keypress-001.wav" data-start="3.9" data-duration="0.25" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx-key-2" class="clip" src="assets/sfx/keyboard/keypress-008.wav" data-start="4.28" data-duration="0.25" data-track-index="3" data-volume="0.28"></audio>
+      <audio id="sfx-key-3" class="clip" src="assets/sfx/keyboard/keypress-015.wav" data-start="4.66" data-duration="0.25" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-key-4" class="clip" src="assets/sfx/keyboard/keypress-022.wav" data-start="5.04" data-duration="0.25" data-track-index="3" data-volume="0.26"></audio>
+      <audio id="sfx-go" class="clip" src="assets/sfx/interface/click_002.ogg" data-start="6.4" data-duration="0.05" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-step-1" class="clip" src="assets/sfx/interface/click_005.ogg" data-start="8.74" data-duration="0.05" data-track-index="3" data-volume="0.55"></audio>
+      <audio id="sfx-step-2" class="clip" src="assets/sfx/interface/click_003.ogg" data-start="9.83" data-duration="0.05" data-track-index="3" data-volume="0.55"></audio>
+      <audio id="sfx-step-3" class="clip" src="assets/sfx/interface/click_005.ogg" data-start="10.93" data-duration="0.05" data-track-index="3" data-volume="0.55"></audio>
+      <audio id="sfx-approve" class="clip" src="assets/sfx/interface/click_003.ogg" data-start="14.65" data-duration="0.05" data-track-index="3" data-volume="0.75"></audio>
+      <audio id="sfx-logo" class="clip" src="assets/sfx/impact/impactBell_heavy_000.ogg" data-start="17.47" data-duration="1.48" data-track-index="3" data-volume="0.32"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

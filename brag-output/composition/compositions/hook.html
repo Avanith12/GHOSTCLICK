@@ -1,0 +1,109 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/Sora-700.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 45, 149, 0.18), transparent 46%),
+        #05080f;
+      --color-ink: #ffe8f4;
+      --font-display: "Sora", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    #hook-stack {
+      position: absolute;
+      left: 790px;
+      top: 210px;
+      width: 340px;
+      height: 340px;
+    }
+    #hook-glow {
+      position: absolute;
+      inset: -50px;
+      border-radius: 90px;
+      background: radial-gradient(circle, rgba(255, 45, 149, 0.72) 0%, rgba(255, 45, 149, 0) 68%);
+    }
+    #hook-icon {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      width: 300px;
+      height: 300px;
+      background: url("assets/icon-128.png") center / cover no-repeat;
+    }
+    #hook-line-text {
+      position: absolute;
+      left: 160px;
+      top: 620px;
+      width: 1600px;
+      text-align: center;
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 92px;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-hero" class="clip" data-start="0.08" data-duration="3.05" data-track-index="0">
+      <div id="hook-stack">
+        <div id="hook-glow" data-layout-ignore="true"></div>
+        <div id="hook-icon" data-layout-ignore="true"></div>
+      </div>
+    </div>
+    <div id="hook-line" class="clip" data-start="0.55" data-duration="2.55" data-track-index="1">
+      <h1 id="hook-line-text">IT CLICKS FOR YOU.</h1>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Audio energy for 0–3.2s, extracted from the music bed (bass, bass, treble, treble).
+    var AUDIO = {
+      fps: 30,
+      frames: [[0.091,0.306,0.04,0.006],[0.165,0.42,0.007,0.006],[0.163,0.411,0.004,0.004],[0.147,0.397,0.029,0.004],[0.099,0.303,0.072,0.005],[0.034,0.137,0.014,0.004],[0.01,0.086,0.004,0.004],[0.004,0.088,0.064,0.004],[0.006,0.087,0.119,0.005],[0.003,0.05,0.009,0.005],[0.002,0.042,0.003,0.005],[0.002,0.043,0.038,0.004],[0.004,0.075,0.158,0.015],[0.002,0.058,0.044,0.007],[0.001,0.051,0.003,0.005],[0.002,0.051,0.037,0.078],[0.005,0.038,0.182,0.31],[0.003,0.029,0.123,0.312],[0.004,0.032,0.081,0.218],[0.002,0.028,0.036,0.093],[0.001,0.022,0.019,0.03],[0.001,0.018,0.011,0.014],[0.001,0.015,0.007,0.008],[0.001,0.012,0.009,0.007],[0.004,0.063,0.055,0.011],[0.004,0.187,0.049,0.009],[0.002,0.181,0.006,0.006],[0.001,0.174,0.008,0.004],[0.005,0.164,0.365,0.013],[0.007,0.109,0.93,0.018],[0.003,0.076,0.529,0.011],[0.002,0.07,0.406,0.009],[0.001,0.064,0.217,0.006],[0.002,0.059,0.046,0.004],[0.001,0.053,0.029,0.003],[0.001,0.048,0.026,0.004],[0.003,0.037,0.092,0.01],[0.003,0.025,0.169,0.013],[0.001,0.038,0.033,0.006],[0.001,0.042,0.021,0.004],[0.001,0.043,0.048,0.004],[0.002,0.041,0.135,0.006],[0.004,0.037,0.102,0.009],[0.001,0.034,0.067,0.005],[0.005,0.039,0.129,0.004],[0.007,0.051,0.133,0.009],[0.005,0.023,0.034,0.008],[0.001,0.018,0.013,0.012],[0.004,0.024,0.096,0.169],[0.004,0.027,0.156,0.35],[0.002,0.013,0.096,0.229],[0.004,0.017,0.06,0.146],[0.003,0.017,0.028,0.06],[0.001,0.016,0.012,0.024],[0.001,0.013,0.011,0.009],[0.001,0.01,0.011,0.007],[0.001,0.011,0.019,0.007],[0.005,0.027,0.12,0.012],[0.003,0.01,0.073,0.007],[0.0,0.001,0.018,0.004],[0.0,0.001,0.011,0.004],[0.001,0.002,0.05,0.003],[0.001,0.002,0.063,0.004],[0.001,0.004,0.017,0.004],[0.0,0.004,0.033,0.004],[0.002,0.045,0.113,0.007],[0.002,0.052,0.032,0.003],[0.001,0.029,0.005,0.003],[0.001,0.025,0.008,0.003],[0.005,0.06,0.037,0.003],[0.008,0.038,0.015,0.004],[0.001,0.02,0.004,0.004],[0.001,0.024,0.031,0.005],[0.006,0.042,0.076,0.004],[0.004,0.025,0.066,0.007],[0.001,0.015,0.009,0.009],[0.001,0.015,0.027,0.005],[0.002,0.024,0.124,0.006],[0.002,0.012,0.059,0.006],[0.001,0.005,0.003,0.004],[0.001,0.005,0.012,0.043],[0.004,0.029,0.178,0.327],[0.004,0.021,0.228,0.346],[0.002,0.005,0.099,0.293],[0.001,0.003,0.052,0.119],[0.001,0.003,0.029,0.046],[0.001,0.003,0.011,0.017],[0.0,0.001,0.008,0.011],[0.0,0.002,0.008,0.007],[0.004,0.027,0.036,0.006],[0.009,0.245,0.073,0.006],[0.004,0.387,0.014,0.004],[0.004,0.379,0.006,0.003],[0.003,0.313,0.073,0.005],[0.002,0.164,0.341,0.013],[0.003,0.018,0.171,0.008]]
+    };
+    var peakBass = 0;
+    var peakTreble = 0;
+    for (var f = 0; f < AUDIO.frames.length; f++) {
+      var frame = AUDIO.frames[f];
+      peakBass = Math.max(peakBass, frame[0], frame[1]);
+      peakTreble = Math.max(peakTreble, frame[2], frame[3]);
+    }
+    tl.fromTo(
+      "#hook-glow",
+      { opacity: 0, scale: 0.86 },
+      {
+        opacity: 0.62 + peakTreble * 0.12,
+        scale: 1 + peakBass * 0.06,
+        duration: 0.7,
+        ease: "expo.out",
+      },
+      0.16,
+    );
+    tl.fromTo(
+      "#hook-icon",
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.55, ease: "expo.out" },
+      0.22,
+    );
+    tl.fromTo(
+      "#hook-line-text",
+      { opacity: 0, y: 28, filter: "blur(10px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.48, ease: "power4.out" },
+      0.62,
+    );
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

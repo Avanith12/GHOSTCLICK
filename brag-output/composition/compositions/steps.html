@@ -1,0 +1,123 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/Sora-700.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05080f;
+      --color-ink: #ffe8f4;
+      --color-accent: #ff2d95;
+      --color-accent-bright: #ff7ac8;
+      --color-line: #402030;
+      --color-panel: #0c121c;
+      --font-display: "Sora", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    #steps-panel {
+      position: absolute;
+      left: 480px;
+      top: 250px;
+      width: 960px;
+      height: 420px;
+      padding: 32px 36px 28px;
+      border: 2px solid var(--color-line);
+      border-radius: 18px;
+      background: var(--color-panel);
+    }
+    #steps-status {
+      margin: 0;
+      padding: 8px 0 8px 16px;
+      border-left: 4px solid var(--color-accent);
+      color: var(--color-accent-bright);
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .step-row {
+      position: absolute;
+      left: 516px;
+      width: 888px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    #step-1-row { top: 390px; }
+    #step-2-row { top: 490px; }
+    #step-3-row { top: 590px; }
+    .verb {
+      min-width: 148px;
+      color: var(--color-accent-bright);
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+    .target {
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+    }
+  </style>
+  <div id="root" data-composition-id="steps" data-width="1920" data-height="1080">
+    <div id="steps-chrome" class="clip" data-start="0" data-duration="4.9" data-track-index="0">
+      <div id="steps-panel">
+        <p id="steps-status">Working…</p>
+      </div>
+    </div>
+    <div id="step-1" class="clip" data-start="0.94" data-duration="3.9" data-track-index="1">
+      <div id="step-1-row" class="step-row">
+        <span class="verb">CLICK</span>
+        <span class="target">Product Inventory</span>
+      </div>
+    </div>
+    <div id="step-2" class="clip" data-start="2.03" data-duration="2.81" data-track-index="1">
+      <div id="step-2-row" class="step-row">
+        <span class="verb">TYPE</span>
+        <span class="target">Lumen Air</span>
+      </div>
+    </div>
+    <div id="step-3" class="clip" data-start="3.13" data-duration="1.71" data-track-index="1">
+      <div id="step-3-row" class="step-row">
+        <span class="verb">CLICK</span>
+        <span class="target">Add to cart</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#steps-panel",
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" },
+      0.08,
+    );
+    // beat-locked: 8.74s
+    // beat-grid: row 1 at 8.74s, row 2 at 9.83s, row 3 at 10.93s
+    function land(id, at) {
+      tl.fromTo(
+        id,
+        { opacity: 0, x: 36, filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out" },
+        at,
+      );
+    }
+    land("#step-1-row", 0.94);
+    land("#step-2-row", 2.03);
+    land("#step-3-row", 3.13);
+    window.__timelines["steps"] = tl;
+  </script>
+</template>

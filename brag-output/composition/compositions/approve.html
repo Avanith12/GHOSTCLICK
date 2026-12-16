@@ -1,0 +1,154 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/Sora-700.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05080f;
+      --color-ink: #ffe8f4;
+      --color-accent: #ff2d95;
+      --color-accent-bright: #ff7ac8;
+      --color-ok: #3dff9a;
+      --color-line: #402030;
+      --color-panel: #0c121c;
+      --font-display: "Sora", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    #approve-card-inner {
+      position: absolute;
+      left: 430px;
+      top: 250px;
+      width: 1060px;
+      padding: 40px 44px 36px;
+      border: 2px solid var(--color-accent);
+      border-radius: 18px;
+      background: var(--color-panel);
+    }
+    .tag {
+      color: var(--color-accent-bright);
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    #approve-question {
+      margin-top: 16px;
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 64px;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+    #approve-body {
+      margin-top: 18px;
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    .row {
+      display: flex;
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .btn {
+      height: 72px;
+      padding: 0 32px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    #approve-yes {
+      border: 0;
+      background: var(--color-accent);
+      color: #ffffff;
+    }
+    #approve-no {
+      border: 2px solid var(--color-accent-bright);
+      background: transparent;
+      color: var(--color-ink);
+    }
+    #approve-pointer {
+      position: absolute;
+      left: 96px;
+      top: 200px;
+      width: 42px;
+      height: 42px;
+    }
+    #approve-result-text {
+      position: absolute;
+      left: 430px;
+      top: 760px;
+      width: 1060px;
+      color: var(--color-ok);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+    }
+  </style>
+  <div id="root" data-composition-id="approve" data-width="1920" data-height="1080">
+    <div id="approve-card" class="clip" data-start="0.31" data-duration="3.8" data-track-index="0">
+      <div id="approve-card-inner">
+        <h2 id="approve-question">Approve this action?</h2>
+        <p id="approve-body">Click Add to cart</p>
+        <div class="row">
+          <div id="approve-yes" class="btn">Approve</div>
+          <div id="approve-no" class="btn">Skip it</div>
+        </div>
+        <svg id="approve-pointer" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M5 2.5 L5.2 18.2 L9.4 14.6 L12.6 21 L15.4 19.7 L12.1 13.4 L17.6 13.2 Z"
+            fill="#ffe8f4"
+            stroke="#05080f"
+            stroke-width="1.2"
+          />
+        </svg>
+      </div>
+    </div>
+    <div id="approve-result" class="clip" data-start="2.05" data-duration="2.05" data-track-index="1">
+      <p id="approve-result-text">Added Lumen Air to the cart.</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // beat-locked: 13.11s
+    tl.fromTo(
+      "#approve-card-inner",
+      { opacity: 0, y: 32, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" },
+      0.31,
+    );
+    tl.fromTo(
+      "#approve-pointer",
+      { opacity: 0, x: -180, y: 20 },
+      { opacity: 1, x: 0, y: 0, duration: 0.42, ease: "power3.out" },
+      1.35,
+    );
+    tl.fromTo("#approve-yes", { scale: 1 }, { scale: 0.94, duration: 0.08, ease: "power2.out" }, 1.85);
+    tl.fromTo("#approve-yes", { scale: 0.94 }, { scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, 1.93);
+    tl.fromTo(
+      "#approve-result-text",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" },
+      2.05,
+    );
+    window.__timelines["approve"] = tl;
+  </script>
+</template>

@@ -1,0 +1,127 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/Sora-700.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05080f;
+      --color-ink: #ffe8f4;
+      --color-accent: #ff2d95;
+      --color-accent-bright: #ff7ac8;
+      --color-line: #402030;
+      --color-panel: #0c121c;
+      --font-display: "Sora", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    #ask-panel-inner {
+      position: absolute;
+      left: 480px;
+      top: 320px;
+      width: 960px;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--color-accent-bright);
+    }
+    .field {
+      margin-top: 18px;
+      min-height: 168px;
+      padding: 28px 32px;
+      border: 2px solid var(--color-line);
+      border-radius: 18px;
+      background: var(--color-panel);
+    }
+    #ask-sentence {
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 42px;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 22px;
+    }
+    #ask-go {
+      min-width: 148px;
+      height: 68px;
+      padding: 0 36px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--color-accent);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    #ask-pointer {
+      position: absolute;
+      right: 18px;
+      bottom: -6px;
+      width: 42px;
+      height: 42px;
+    }
+  </style>
+  <div id="root" data-composition-id="ask" data-width="1920" data-height="1080">
+    <div id="ask-panel" class="clip" data-start="0.08" data-duration="4.42" data-track-index="0">
+      <div id="ask-panel-inner">
+        <p id="ask-kicker" class="kicker">ASK</p>
+        <div class="field">
+          <p id="ask-sentence">Add one Lumen Air laptop to the cart.</p>
+        </div>
+        <div class="actions">
+          <div id="ask-go">Go</div>
+        </div>
+        <svg id="ask-pointer" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M5 2.5 L5.2 18.2 L9.4 14.6 L12.6 21 L15.4 19.7 L12.1 13.4 L17.6 13.2 Z"
+            fill="#ffe8f4"
+            stroke="#05080f"
+            stroke-width="1.2"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#ask-panel-inner",
+      { opacity: 0, y: 36 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+      0.12,
+    );
+    tl.fromTo(
+      "#ask-sentence",
+      { clipPath: "inset(0 100% 0 0)" },
+      { clipPath: "inset(0 0% 0 0)", duration: 1.85, ease: "none" },
+      0.55,
+    );
+    tl.fromTo(
+      "#ask-pointer",
+      { opacity: 0, x: -240, y: 28 },
+      { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" },
+      2.6,
+    );
+    tl.fromTo("#ask-go", { scale: 1 }, { scale: 0.94, duration: 0.08, ease: "power2.out" }, 3.15);
+    tl.fromTo("#ask-go", { scale: 0.94 }, { scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, 3.23);
+    window.__timelines["ask"] = tl;
+  </script>
+</template>

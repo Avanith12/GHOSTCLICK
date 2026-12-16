@@ -1,0 +1,2 @@
+Ghostclick.
+Tell your browser what you want done. A local AI does it, step by step, and asks before anything that matters.
