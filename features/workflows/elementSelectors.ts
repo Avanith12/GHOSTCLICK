@@ -93,7 +93,7 @@ function visible(element: Element) {
 }
 
 export function describeElement(element: Element): DescribedElement {
-  const fallbacks: string[] = [];
+  let fallbacks: string[] = [];
   if (element.id && stableId(element.id)) fallbacks.push(`#${CSS.escape(element.id)}`);
 
   const testId = element.getAttribute('data-testid');
@@ -113,6 +113,10 @@ export function describeElement(element: Element): DescribedElement {
   const scoped = formScoped(element);
   if (scoped) fallbacks.push(scoped);
   if (isButton && label && label.length < 48) fallbacks.push(`text:${label}`);
+
+  // Radio buttons share a name, and buttons can share a name or label. Drop any selector that finds a
+  // different element, or replay would silently use the wrong one.
+  fallbacks = fallbacks.filter((item) => findBySelector(item) === element);
 
   const path = cssPath(element);
   if (path) fallbacks.push(path);
